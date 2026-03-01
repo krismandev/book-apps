@@ -13,7 +13,7 @@ func NewPingController() *PingController {
 }
 
 func (c *PingController) Ping(ctx echo.Context) error {
-	return ctx.JSON(http.StatusOK, map[string]string{
-		"message": "pong",
+	return ctx.JSON(http.StatusOK, map[string]interface{}{
+		"success": true,
 	})
 }
