@@ -1,0 +1,213 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-02-26T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app",
+  "resources": [
+    {
+      "_id": "wrk_book_apps",
+      "_type": "workspace",
+      "name": "Book Apps API",
+      "description": "API collection for Book Apps",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_book_apps",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8080",
+        "token": ""
+      }
+    },
+    {
+      "_id": "fld_public",
+      "_type": "request_group",
+      "parentId": "wrk_book_apps",
+      "name": "Public"
+    },
+    {
+      "_id": "fld_auth",
+      "_type": "request_group",
+      "parentId": "wrk_book_apps",
+      "name": "Auth"
+    },
+    {
+      "_id": "fld_books",
+      "_type": "request_group",
+      "parentId": "wrk_book_apps",
+      "name": "Books"
+    },
+    {
+      "_id": "req_ping",
+      "_type": "request",
+      "parentId": "fld_public",
+      "name": "Ping",
+      "method": "GET",
+      "url": "{{ _.base_url }}/ping",
+      "body": {},
+      "headers": []
+    },
+    {
+      "_id": "req_echo",
+      "_type": "request",
+      "parentId": "fld_public",
+      "name": "Echo",
+      "method": "POST",
+      "url": "{{ _.base_url }}/echo",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"message\": \"Hello World\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_register",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Register",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/register",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"testuser\",\n  \"password\": \"password123\",\n  \"email\": \"testuser@example.com\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_login",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Login",
+      "method": "POST",
+      "url": "{{ _.base_url }}/auth/token",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"testuser\",\n  \"password\": \"password123\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_profile",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Get Profile",
+      "method": "GET",
+      "url": "{{ _.base_url }}/auth/profile",
+      "body": {},
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_get_books",
+      "_type": "request",
+      "parentId": "fld_books",
+      "name": "Get All Books",
+      "method": "GET",
+      "url": "{{ _.base_url }}/books",
+      "body": {},
+      "headers": [],
+      "parameters": [
+        {
+          "name": "page",
+          "value": "1",
+          "disabled": true
+        },
+        {
+          "name": "limit",
+          "value": "10",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "_id": "req_get_book",
+      "_type": "request",
+      "parentId": "fld_books",
+      "name": "Get Book by ID",
+      "method": "GET",
+      "url": "{{ _.base_url }}/books/1",
+      "body": {},
+      "headers": []
+    },
+    {
+      "_id": "req_create_book",
+      "_type": "request",
+      "parentId": "fld_books",
+      "name": "Create Book",
+      "method": "POST",
+      "url": "{{ _.base_url }}/books",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"title\": \"The Great Gatsby\",\n  \"author\": \"F. Scott Fitzgerald\",\n  \"year\": 1925\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_update_book",
+      "_type": "request",
+      "parentId": "fld_books",
+      "name": "Update Book",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/books/1",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"title\": \"The Great Gatsby (Updated)\",\n  \"author\": \"F. Scott Fitzgerald\",\n  \"year\": 1926\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_delete_book",
+      "_type": "request",
+      "parentId": "fld_books",
+      "name": "Delete Book",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/books/1",
+      "body": {},
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ]
+    }
+  ]
+}

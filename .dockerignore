@@ -1,0 +1,16 @@
+*.sqlite
+*.db
+.git
+.gitignore
+.env
+.env.*
+README.md
+Dockerfile
+docker-compose.yml
+*.md
+.idea
+.vscode
+*.test
+*_test.go
+coverage.out
+tmp/
